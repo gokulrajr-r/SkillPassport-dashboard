@@ -2,182 +2,270 @@
   {
     "endpoint": "",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:31.971903",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 198 chars",
+    "timestamp": "2025-10-07T10:13:23.126776",
+    "response_data": {
+      "message": "Rareminds Super Admin Dashboard API",
+      "version": "1.0.0",
+      "endpoints": [
+        "/api/admin/metrics",
+        "/api/admin/verifications",
+        "/api/admin/states",
+        "/api/admin/export",
+        "/api/auth/session"
+      ]
+    }
   },
   {
     "endpoint": "admin/metrics",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.005979",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 268 chars",
+    "timestamp": "2025-10-07T10:13:23.911025",
+    "response_data": {
+      "active_universities": 45,
+      "registered_students": 4235,
+      "verified_passports": 2890,
+      "pending_verifications": 345,
+      "ai_verified_percent": 78.5,
+      "employability_index": 85.2,
+      "total_recruiters": 156,
+      "active_recruiters": 134,
+      "snapshot_date": "2025-10-07T10:13:23.907Z"
+    }
   },
   {
     "endpoint": "admin/verifications",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.067091",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 3374 chars",
+    "timestamp": "2025-10-07T10:13:24.182425",
+    "response_data": "Large response (3374 chars)"
   },
   {
     "endpoint": "admin/verifications",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.092955",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 1688 chars",
+    "timestamp": "2025-10-07T10:13:24.452521",
+    "response_data": "Large response (1688 chars)"
   },
   {
     "endpoint": "admin/states",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.146770",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 587 chars",
+    "timestamp": "2025-10-07T10:13:24.471507",
+    "response_data": "Large response (587 chars)"
   },
   {
     "endpoint": "admin/users",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.171885",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 4509 chars",
+    "timestamp": "2025-10-07T10:13:24.482895",
+    "response_data": "Large response (4509 chars)"
   },
   {
     "endpoint": "admin/students",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.202463",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 13461 chars",
+    "timestamp": "2025-10-07T10:13:24.494218",
+    "response_data": "Large response (13461 chars)"
   },
   {
     "endpoint": "admin/analytics",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.261162",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 907 chars",
+    "timestamp": "2025-10-07T10:13:24.547355",
+    "response_data": "Large response (907 chars)"
   },
   {
     "endpoint": "admin/export",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.288076",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 145 chars",
+    "timestamp": "2025-10-07T10:13:24.558614",
+    "response_data": {
+      "filename": "students_export_2025-10-07.csv",
+      "url": "/exports/students_export.csv",
+      "generated_at": "2025-10-07T10:13:24.556Z",
+      "records": 513
+    }
   },
   {
     "endpoint": "admin/export",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.312063",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 141 chars",
+    "timestamp": "2025-10-07T10:13:24.568300",
+    "response_data": {
+      "filename": "users_export_2025-10-07.xlsx",
+      "url": "/exports/users_export.xlsx",
+      "generated_at": "2025-10-07T10:13:24.565Z",
+      "records": 348
+    }
   },
   {
     "endpoint": "auth/session",
     "method": "GET",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.365902",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - returned 181 chars",
+    "timestamp": "2025-10-07T10:13:24.579052",
+    "response_data": {
+      "id": "user-123",
+      "email": "admin@rareminds.com",
+      "role": "super_admin",
+      "name": "Super Admin",
+      "organization": "Rareminds HQ",
+      "permissions": [
+        "read",
+        "write",
+        "delete",
+        "admin"
+      ]
+    }
   },
   {
     "endpoint": "admin/verify",
     "method": "POST",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.390902",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - payload accepted",
+    "timestamp": "2025-10-07T10:13:24.851030",
+    "response_data": {
+      "id": "ver-1759832004586",
+      "target_id": "passport-123",
+      "target_table": "skill_passports",
+      "action": "verify",
+      "note": "Test verification",
+      "performed_by": "user-123",
+      "created_at": "2025-10-07T10:13:24.586Z",
+      "status": "completed"
+    }
   },
   {
     "endpoint": "admin/suspend-user",
     "method": "POST",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.416767",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - payload accepted",
+    "timestamp": "2025-10-07T10:13:25.115834",
+    "response_data": {
+      "id": "susp-1759832004863",
+      "user_id": "user-456",
+      "reason": "Test suspension",
+      "suspended_by": "user-123",
+      "suspended_at": "2025-10-07T10:13:24.863Z",
+      "status": "active"
+    }
   },
   {
     "endpoint": "auth/login",
     "method": "POST",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.466624",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - payload accepted",
+    "timestamp": "2025-10-07T10:13:25.129955",
+    "response_data": {
+      "user": {
+        "id": "user-123",
+        "email": "admin@rareminds.com",
+        "role": "super_admin",
+        "name": "admin",
+        "organization": "Rareminds"
+      },
+      "access_token": "mock-jwt-token",
+      "expires_at": "2025-10-08T10:13:25.127Z"
+    }
   },
   {
     "endpoint": "auth/login",
     "method": "POST",
-    "status_code": 500,
+    "status_code": 200,
     "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.493228",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "message": "Expected 401, got 200",
+    "timestamp": "2025-10-07T10:13:25.138399",
+    "response_data": {
+      "user": {
+        "id": "user-123",
+        "email": "invalid@test.com",
+        "role": "super_admin",
+        "name": "invalid",
+        "organization": "Rareminds"
+      },
+      "access_token": "mock-jwt-token",
+      "expires_at": "2025-10-08T10:13:25.136Z"
+    }
   },
   {
     "endpoint": "admin/integrations/zoho/sync",
     "method": "POST",
-    "status_code": 500,
-    "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.550250",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "status_code": 200,
+    "success": true,
+    "message": "Success - payload accepted",
+    "timestamp": "2025-10-07T10:13:25.149531",
+    "response_data": {
+      "id": "sync-1759832005146",
+      "type": "zoho_crm",
+      "status": "completed",
+      "records_synced": 109,
+      "started_at": "2025-10-07T10:12:55.146Z",
+      "completed_at": "2025-10-07T10:13:25.146Z",
+      "errors": []
+    }
   },
   {
     "endpoint": "",
     "method": "OPTIONS",
-    "status_code": 500,
-    "success": false,
-    "message": "CORS preflight failed",
-    "timestamp": "2025-10-07T10:11:32.580178",
+    "status_code": 200,
+    "success": true,
+    "message": "CORS preflight successful",
+    "timestamp": "2025-10-07T10:13:25.159393",
     "response_data": null
   },
   {
     "endpoint": "admin/metrics",
     "method": "OPTIONS",
-    "status_code": 500,
-    "success": false,
-    "message": "CORS preflight failed",
-    "timestamp": "2025-10-07T10:11:32.604539",
+    "status_code": 200,
+    "success": true,
+    "message": "CORS preflight successful",
+    "timestamp": "2025-10-07T10:13:25.167989",
     "response_data": null
   },
   {
     "endpoint": "admin/verify",
     "method": "OPTIONS",
-    "status_code": 500,
-    "success": false,
-    "message": "CORS preflight failed",
-    "timestamp": "2025-10-07T10:11:32.657157",
+    "status_code": 200,
+    "success": true,
+    "message": "CORS preflight successful",
+    "timestamp": "2025-10-07T10:13:25.178824",
     "response_data": null
   },
   {
     "endpoint": "nonexistent/endpoint",
     "method": "GET",
-    "status_code": 500,
+    "status_code": 404,
     "success": false,
-    "message": "Invalid JSON response",
-    "timestamp": "2025-10-07T10:11:32.679457",
-    "response_data": "<!DOCTYPE html><html><head><style data-next-hide-fouc=\"true\">body{display:none}</style><noscript data-next-hide-fouc=\"true\"><style>body{display:block}</style></noscript><meta charSet=\"utf-8\"/><meta na"
+    "message": "HTTP 404",
+    "timestamp": "2025-10-07T10:13:25.187989",
+    "response_data": {
+      "error": "Endpoint not found"
+    }
   },
   {
     "endpoint": "admin/verify",
@@ -185,7 +273,7 @@
     "status_code": 500,
     "success": true,
     "message": "Correctly handled invalid JSON",
-    "timestamp": "2025-10-07T10:11:32.703450",
+    "timestamp": "2025-10-07T10:13:25.246805",
     "response_data": null
   }
 ]
