@@ -1,104 +1,313 @@
-import { MongoClient } from 'mongodb'
-import { v4 as uuidv4 } from 'uuid'
 import { NextResponse } from 'next/server'
+import { supabaseAdmin } from '@/lib/supabase'
+import { getUserWithRole, createAuditLog, ROLES } from '@/lib/auth'
+import { getMetrics, getRecentVerifications, getStateWiseData } from '@/lib/database'
 
-// MongoDB connection
-let client
-let db
-
-async function connectToMongo() {
-  if (!client) {
-    client = new MongoClient(process.env.MONGO_URL)
-    await client.connect()
-    db = client.db(process.env.DB_NAME)
-  }
-  return db
+// CORS headers for API responses
+const corsHeaders = {
+  'Access-Control-Allow-Origin': process.env.CORS_ORIGINS || '*',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 }
 
-// Helper function to handle CORS
-function handleCORS(response) {
-  response.headers.set('Access-Control-Allow-Origin', process.env.CORS_ORIGINS || '*')
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  response.headers.set('Access-Control-Allow-Credentials', 'true')
-  return response
-}
-
-// OPTIONS handler for CORS
+// Handle preflight requests
 export async function OPTIONS() {
-  return handleCORS(new NextResponse(null, { status: 200 }))
+  return new NextResponse(null, { status: 200, headers: corsHeaders })
 }
 
-// Route handler function
-async function handleRoute(request, { params }) {
-  const { path = [] } = params
-  const route = `/${path.join('/')}`
-  const method = request.method
-
+// API Routes Handler
+export async function GET(request) {
   try {
-    const db = await connectToMongo()
+    const { pathname, searchParams } = new URL(request.url)
+    const path = pathname.replace('/api/', '')
 
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/root' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
+    // Add CORS headers to response
+    const response = { headers: corsHeaders }
+
+    switch (path) {
+      case '':
+        return NextResponse.json({ 
+          message: 'Rareminds Super Admin Dashboard API',
+          version: '1.0.0',
+          endpoints: [
+            '/api/admin/metrics',
+            '/api/admin/verifications',
+            '/api/admin/states',
+            '/api/admin/export',
+            '/api/auth/session'
+          ]
+        }, response)
+
+      case 'admin/metrics':
+        const metrics = await getMetrics()
+        return NextResponse.json(metrics, response)
+
+      case 'admin/verifications':
+        const limit = parseInt(searchParams.get('limit')) || 10
+        const verifications = await getRecentVerifications(limit)
+        return NextResponse.json(verifications, response)
+
+      case 'admin/states':
+        const stateData = await getStateWiseData()
+        return NextResponse.json(stateData, response)
+
+      case 'admin/users':
+        // Mock user data for now
+        const users = Array.from({ length: 20 }, (_, i) => ({
+          id: `user-${i + 1}`,
+          email: `user${i + 1}@example.com`,
+          role: ['super_admin', 'admin', 'manager'][i % 3],
+          name: `User ${i + 1}`,
+          organization: `Organization ${Math.floor(i / 3) + 1}`,
+          status: Math.random() > 0.1 ? 'active' : 'inactive',
+          last_login: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString(),
+          created_at: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString()
+        }))
+        return NextResponse.json(users, response)
+
+      case 'admin/students':
+        // Mock student data
+        const students = Array.from({ length: 50 }, (_, i) => ({
+          id: `student-${i + 1}`,
+          name: `Student ${i + 1}`,
+          email: `student${i + 1}@university.edu`,
+          university: `University ${Math.floor(i / 10) + 1}`,
+          course: ['B.Tech', 'B.Sc', 'M.Tech', 'MBA', 'B.Com'][i % 5],
+          year: Math.floor(Math.random() * 4) + 1,
+          passport_status: ['verified', 'pending', 'draft', 'rejected'][i % 4],
+          ai_verified: Math.random() > 0.3,
+          skills: ['JavaScript', 'Python', 'React', 'Node.js'].slice(0, Math.floor(Math.random() * 4) + 1),
+          created_at: new Date(Date.now() - Math.random() * 180 * 24 * 60 * 60 * 1000).toISOString()
+        }))
+        return NextResponse.json(students, response)
+
+      case 'admin/export':
+        const type = searchParams.get('type') || 'csv'
+        const table = searchParams.get('table') || 'students'
+        
+        // Mock export data
+        const exportData = {
+          filename: `${table}_export_${new Date().toISOString().split('T')[0]}.${type}`,
+          url: `/exports/${table}_export.${type}`,
+          generated_at: new Date().toISOString(),
+          records: Math.floor(Math.random() * 1000) + 100
+        }
+        
+        return NextResponse.json(exportData, response)
+
+      case 'auth/session':
+        // Mock session data - in real app this would validate JWT
+        const mockUser = {
+          id: 'user-123',
+          email: 'admin@rareminds.com',
+          role: 'super_admin',
+          name: 'Super Admin',
+          organization: 'Rareminds HQ',
+          permissions: ['read', 'write', 'delete', 'admin']
+        }
+        return NextResponse.json(mockUser, response)
+
+      case 'admin/analytics':
+        // Mock analytics data for charts
+        const chartData = {
+          employability_trend: Array.from({ length: 12 }, (_, i) => ({
+            month: new Date(2024, i, 1).toLocaleDateString('en-US', { month: 'short' }),
+            value: Math.floor(Math.random() * 20) + 70
+          })),
+          verification_stats: [
+            { name: 'Verified', value: 2890, color: '#10B981' },
+            { name: 'Pending', value: 345, color: '#F59E0B' },
+            { name: 'Rejected', value: 156, color: '#EF4444' },
+            { name: 'Draft', value: 892, color: '#6B7280' }
+          ],
+          ai_verification_trend: Array.from({ length: 7 }, (_, i) => ({
+            day: new Date(Date.now() - (6-i) * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { weekday: 'short' }),
+            percentage: Math.floor(Math.random() * 15) + 75
+          }))
+        }
+        return NextResponse.json(chartData, response)
+
+      default:
+        return NextResponse.json(
+          { error: 'Endpoint not found' }, 
+          { status: 404, headers: corsHeaders }
+        )
     }
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-
-    // Status endpoints - POST /api/status
-    if (route === '/status' && method === 'POST') {
-      const body = await request.json()
-      
-      if (!body.client_name) {
-        return handleCORS(NextResponse.json(
-          { error: "client_name is required" }, 
-          { status: 400 }
-        ))
-      }
-
-      const statusObj = {
-        id: uuidv4(),
-        client_name: body.client_name,
-        timestamp: new Date()
-      }
-
-      await db.collection('status_checks').insertOne(statusObj)
-      return handleCORS(NextResponse.json(statusObj))
-    }
-
-    // Status endpoints - GET /api/status
-    if (route === '/status' && method === 'GET') {
-      const statusChecks = await db.collection('status_checks')
-        .find({})
-        .limit(1000)
-        .toArray()
-
-      // Remove MongoDB's _id field from response
-      const cleanedStatusChecks = statusChecks.map(({ _id, ...rest }) => rest)
-      
-      return handleCORS(NextResponse.json(cleanedStatusChecks))
-    }
-
-    // Route not found
-    return handleCORS(NextResponse.json(
-      { error: `Route ${route} not found` }, 
-      { status: 404 }
-    ))
-
   } catch (error) {
     console.error('API Error:', error)
-    return handleCORS(NextResponse.json(
-      { error: "Internal server error" }, 
-      { status: 500 }
-    ))
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500, headers: corsHeaders }
+    )
   }
 }
 
-// Export all HTTP methods
-export const GET = handleRoute
-export const POST = handleRoute
-export const PUT = handleRoute
-export const DELETE = handleRoute
-export const PATCH = handleRoute
+export async function POST(request) {
+  try {
+    const { pathname } = new URL(request.url)
+    const path = pathname.replace('/api/', '')
+    const body = await request.json()
+
+    const response = { headers: corsHeaders }
+
+    switch (path) {
+      case 'admin/verify':
+        const { targetId, targetTable, action, note } = body
+        
+        // Mock verification process
+        const verification = {
+          id: `ver-${Date.now()}`,
+          target_id: targetId,
+          target_table: targetTable,
+          action,
+          note,
+          performed_by: 'user-123', // Mock user ID
+          created_at: new Date().toISOString(),
+          status: 'completed'
+        }
+
+        // Log audit trail
+        await createAuditLog('user-123', action, `${targetTable}:${targetId}`, { note })
+
+        return NextResponse.json(verification, response)
+
+      case 'admin/suspend-user':
+        const { userId, reason } = body
+        
+        // Mock user suspension
+        const suspension = {
+          id: `susp-${Date.now()}`,
+          user_id: userId,
+          reason,
+          suspended_by: 'user-123',
+          suspended_at: new Date().toISOString(),
+          status: 'active'
+        }
+
+        await createAuditLog('user-123', 'suspend_user', `users:${userId}`, { reason })
+
+        return NextResponse.json(suspension, response)
+
+      case 'admin/integrations/zoho/sync':
+        // Mock Zoho sync
+        const syncResult = {
+          id: `sync-${Date.now()}`,
+          type: 'zoho_crm',
+          status: 'completed',
+          records_synced: Math.floor(Math.random() * 100) + 50,
+          started_at: new Date(Date.now() - 30000).toISOString(),
+          completed_at: new Date().toISOString(),
+          errors: []
+        }
+
+        return NextResponse.json(syncResult, response)
+
+      case 'auth/login':
+        const { email, password } = body
+        
+        // Mock authentication - in real app, use Supabase Auth
+        if (email && password) {
+          const mockSession = {
+            user: {
+              id: 'user-123',
+              email,
+              role: 'super_admin',
+              name: email.split('@')[0],
+              organization: 'Rareminds'
+            },
+            access_token: 'mock-jwt-token',
+            expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+          }
+          return NextResponse.json(mockSession, response)
+        }
+
+        return NextResponse.json(
+          { error: 'Invalid credentials' }, 
+          { status: 401, headers: corsHeaders }
+        )
+
+      default:
+        return NextResponse.json(
+          { error: 'Endpoint not found' }, 
+          { status: 404, headers: corsHeaders }
+        )
+    }
+  } catch (error) {
+    console.error('POST API Error:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500, headers: corsHeaders }
+    )
+  }
+}
+
+export async function PUT(request) {
+  try {
+    const { pathname } = new URL(request.url)
+    const path = pathname.replace('/api/', '')
+    const body = await request.json()
+
+    const response = { headers: corsHeaders }
+
+    switch (path) {
+      case 'admin/users':
+        const { userId, updates } = body
+        
+        // Mock user update
+        const updatedUser = {
+          id: userId,
+          ...updates,
+          updated_at: new Date().toISOString()
+        }
+
+        await createAuditLog('user-123', 'update_user', `users:${userId}`, updates)
+
+        return NextResponse.json(updatedUser, response)
+
+      default:
+        return NextResponse.json(
+          { error: 'Endpoint not found' }, 
+          { status: 404, headers: corsHeaders }
+        )
+    }
+  } catch (error) {
+    console.error('PUT API Error:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500, headers: corsHeaders }
+    )
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    const { pathname, searchParams } = new URL(request.url)
+    const path = pathname.replace('/api/', '')
+    const id = searchParams.get('id')
+
+    const response = { headers: corsHeaders }
+
+    switch (path) {
+      case 'admin/users':
+        // Mock user deletion
+        await createAuditLog('user-123', 'delete_user', `users:${id}`, {})
+        
+        return NextResponse.json(
+          { message: 'User deleted successfully', id }, 
+          response
+        )
+
+      default:
+        return NextResponse.json(
+          { error: 'Endpoint not found' }, 
+          { status: 404, headers: corsHeaders }
+        )
+    }
+  } catch (error) {
+    console.error('DELETE API Error:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500, headers: corsHeaders }
+    )
+  }
+}
