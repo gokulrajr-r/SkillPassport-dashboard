@@ -19,7 +19,7 @@ export async function OPTIONS() {
 export async function GET(request) {
   try {
     const { pathname, searchParams } = new URL(request.url)
-    const path = pathname.replace('/api/', '')
+    let path = pathname.replace('/api/', '').replace('/api', '')
 
     // Add CORS headers to response
     const response = { headers: corsHeaders }
